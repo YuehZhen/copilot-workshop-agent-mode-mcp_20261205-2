@@ -2,16 +2,60 @@
   color-scheme: light;
   --color-page: #f3f6fb;
   --color-card: #ffffff;
+  --color-control-bg: #fbfcfe;
   --color-text: #25324a;
   --color-muted: #8290a5;
   --color-primary: #5478e8;
   --color-primary-hover: #3f62ce;
+  --color-primary-soft: #edf1ff;
+  --color-button-text: #ffffff;
   --color-border: #e7ebf2;
   --color-completed: #a4adbb;
   --color-danger: #d66b75;
   --color-danger-hover: #bb4f5b;
+  --color-danger-bg: #fff2f2;
   --shadow-card: 0 18px 48px rgb(38 57 91 / 10%);
   --radius-card: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-page: #151a24;
+    --color-card: #202735;
+    --color-control-bg: #19212e;
+    --color-text: #e7edf7;
+    --color-muted: #a3afc1;
+    --color-primary: #8ba5ff;
+    --color-primary-hover: #a4b7ff;
+    --color-primary-soft: #303b59;
+    --color-button-text: #17213a;
+    --color-border: #374254;
+    --color-completed: #8793a7;
+    --color-danger: #ff9aa3;
+    --color-danger-hover: #ffb5bb;
+    --color-danger-bg: #432b35;
+    --shadow-card: 0 18px 48px rgb(0 0 0 / 28%);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: #151a24;
+  --color-card: #202735;
+  --color-control-bg: #19212e;
+  --color-text: #e7edf7;
+  --color-muted: #a3afc1;
+  --color-primary: #8ba5ff;
+  --color-primary-hover: #a4b7ff;
+  --color-primary-soft: #303b59;
+  --color-button-text: #17213a;
+  --color-border: #374254;
+  --color-completed: #8793a7;
+  --color-danger: #ff9aa3;
+  --color-danger-hover: #ffb5bb;
+  --color-danger-bg: #432b35;
+  --shadow-card: 0 18px 48px rgb(0 0 0 / 28%);
 }
 
 * {
@@ -44,7 +88,15 @@ input {
 }
 
 .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   margin-bottom: 28px;
+}
+
+.heading-copy {
+  min-width: 0;
 }
 
 .eyebrow {
@@ -61,6 +113,27 @@ h1 {
   letter-spacing: 0.02em;
 }
 
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  padding: 9px 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-control-bg);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
 .todo-form {
   display: flex;
   gap: 10px;
@@ -74,7 +147,7 @@ h1 {
   border-radius: 10px;
   outline: none;
   color: var(--color-text);
-  background: #fbfcfe;
+  background: var(--color-control-bg);
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
@@ -92,7 +165,7 @@ h1 {
   border: 0;
   border-radius: 10px;
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-button-text);
   font-weight: 600;
   cursor: pointer;
   transition: background-color 160ms ease, transform 160ms ease;
@@ -104,6 +177,34 @@ h1 {
 
 .add-button:active {
   transform: translateY(1px);
+}
+
+.filter-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.filter-button {
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.filter-button:hover {
+  color: var(--color-primary);
+}
+
+.filter-button.is-selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 600;
 }
 
 .todo-list {
@@ -159,7 +260,7 @@ h1 {
 }
 
 .delete-button:hover {
-  background: #fff2f2;
+  background: var(--color-danger-bg);
   color: var(--color-danger-hover);
 }
 
@@ -219,6 +320,16 @@ h1 {
 
   .add-button {
     padding: 0 16px;
+  }
+
+  .card-header {
+    align-items: flex-start;
+  }
+
+  .theme-toggle {
+    gap: 5px;
+    padding: 8px 9px;
+    font-size: 0.8rem;
   }
 }
 
