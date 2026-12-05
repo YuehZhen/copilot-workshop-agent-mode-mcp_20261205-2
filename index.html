@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="簡單好用的待辦清單，幫助你記下並完成每天的事項。"
+    />
+    <title>待辦清單</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="todo-card">
+      <header class="card-header">
+        <p class="eyebrow">把想做的事，一件一件完成</p>
+        <h1>待辦清單</h1>
+      </header>
+
+      <form class="todo-form" id="todo-form">
+        <label class="visually-hidden" for="todo-input">新增待辦事項</label>
+        <input
+          id="todo-input"
+          name="todo"
+          type="text"
+          placeholder="接下來要做什麼？"
+          autocomplete="off"
+        />
+        <button class="add-button" type="submit">新增</button>
+      </form>
+
+      <ul class="todo-list" id="todo-list" aria-label="待辦事項"></ul>
+      <p class="empty-message" id="empty-message">
+        還沒有任何待辦事項,新增一個吧!
+      </p>
+
+      <footer class="card-footer">
+        <p id="remaining-count" aria-live="polite">未完成:0 項</p>
+      </footer>
+    </main>
+  </body>
+</html>
