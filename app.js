@@ -111,7 +111,8 @@ function renderTodos() {
     const emptyMessages = {
       all: "還沒有任何待辦事項,新增一個吧!",
       active: "目前沒有未完成事項。",
-      completed: "目前沒有已完成事項。",
+      completed:
+        "目前沒有已完成的事項。取消完成的項目只是從此篩選結果中隱藏，並未刪除；切換至「全部」即可查看。",
     };
     emptyMessage.textContent = emptyMessages[activeFilter];
   }
